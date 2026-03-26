@@ -16,6 +16,7 @@ import org.springframework.integration.mqtt.inbound.MqttPahoMessageDrivenChannel
 import org.springframework.integration.mqtt.support.DefaultPahoMessageConverter;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.MessageHandler;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 /**
  * MQTT 配置类
@@ -91,6 +92,25 @@ public class MqttConfig {
     @Bean
     @ServiceActivator(inputChannel = "mqttInputChannel")
     public MessageHandler handler() {
-        return new MqttMessageConsumer(taosService);
+        return new MqttMessageConsumer(taosService, mqttTaskExecutor());
+    }
+
+    /**
+     * MQTT 消息处理线程池
+     */
+    @Bean
+    public ThreadPoolTaskExecutor mqttTaskExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(5);
+        executor.setMaxPoolSize(20);
+        executor.setQueueCapacity(100);
+        executor.setThreadNamePrefix("mqtt-consumer-");
+        executor.setRejectedExecutionHandler((r, exec) -> {
+            log.warn("MQTT 消息处理线程池已满，拒绝执行任务");
+        });
+        executor.initialize();
+//        log.info("MQTT 消息处理线程池初始化完成：corePoolSize={}, maxPoolSize={}, queueCapacity={}",
+//            executor.getCorePoolSize(), executor.getMaxPoolSize(), executor.getQueueCapacity());
+        return executor;
     }
 }
