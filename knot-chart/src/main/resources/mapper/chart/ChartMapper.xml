@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.chart.mapper.ChartMapper">
+    <resultMap type="ChartData" id="ChartDataResult">
+        <id     property="F1006_CODE"   column="F1006_CODE"     />
+        <result property="F1006_DESC"   column="F1006_DESC"   />
+        <result property="F1006_YCNO"   column="F1006_YCNO"   />
+        <result property="F1002_CODE"   column="F1002_CODE"   />
+    </resultMap>
+    <sql id="selectchartdataVo">
+        select d.F1006_CODE, d.F1006_DESC, d.F1006_YCNO, d.F1002_CODE
+        from TB1006_ANALOG d
+    </sql>
+    <select id="getChartMapper" parameterType="ChartData" resultMap="ChartDataResult">
+        <include refid="selectchartdataVo"/>
+    </select>
+</mapper>

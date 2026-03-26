@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mojian.mapper.PayOrderMapper">
+
+    <resultMap type="PayOrder" id="PayOrderResult">
+        <result property="orderId" column="order_id" />
+        <result property="orderNumber" column="order_number" />
+        <result property="thirdNumber" column="third_number" />
+        <result property="orderStatus" column="order_status" />
+        <result property="totalAmount" column="total_amount" />
+        <result property="actualAmount" column="actual_amount" />
+        <result property="orderContent" column="order_content" />
+        <result property="orderMessage" column="order_message" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+   
+
+    <select id="selectPayOrderByOrderId" parameterType="Long" resultMap="PayOrderResult">
+        <include refid="selectPayOrderVo"/>
+        where pay_order.order_id = #{orderId}
+    </select>
+
+   
+</mapper>

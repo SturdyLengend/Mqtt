@@ -1,0 +1,110 @@
+server:
+  port: 8800
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    dynamic:
+      primary: master #默认数据库
+      strict: false
+      datasource:
+        master: #默认mysql数据库
+          url: jdbc:mysql://127.0.0.1:3306/ipems?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai&tinyInt1isBit=false&allowPublicKeyRetrieval=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          username: root
+          password: 123456
+        slave: #从数据库
+          url: jdbc:mysql://127.0.0.1:3306/iscadadb?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai&tinyInt1isBit=false&allowPublicKeyRetrieval=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          username: root
+          password: 123456
+        taos: #涛思数据库（阿里云）
+          url: jdbc:TAOS-RS://47.98.176.229:6041/iems?user=root&password=taosdata
+          driver-class-name: com.taosdata.jdbc.rs.RestfulDriver
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    timeout: 3000
+    database: 8
+
+
+  #==============================knife4j配置==============================
+knife4j:
+  enable: true
+  basic:
+    enable: true
+    username: llw
+    password: 1
+  openapi:
+    title: 信息管理平台接口文档
+    description: 一个专注于信息管理平台
+    # aaa"
+    email:
+    concat: 林
+
+
+#==============================MQTT 配置==============================
+mqtt:
+  broker-url: tcp://47.98.176.229:1883
+  username: jw
+  password: "123456"
+  topic: /device/+/data
+  qos: 1
+  connection-timeout: 30
+  keep-alive-interval: 60
+  automatic-reconnect: true
+  clean-session: false
+  batch-size: 1000
+  batch-interval-ms: 500
+
+#==============================公众号配置==============================
+wechat:
+  app-id:
+  # 公众号AppSecret
+  secret:
+  # 公众号Token
+  token:
+  # 公众号AES Key
+  aesKey:
+
+  appletAppId: wx0f363facc2004975
+  appletSecret: eb96c3f6c4b9db0faaefda89ee98b221
+
+#==============================豆包推理AI配置=======================================
+ai:
+  # API Key
+  apiKey:
+  baseUrl: https://ark.cn-beijing.volces.com/api/v3
+  # 推理接入点ID
+  model:
+
+#==============================邮箱配置=======================================
+mail:
+  smtp:
+    host: smtp.163.com
+    port: 25
+    email:
+    password:
+
+#============================第三方登录配置信息===================================
+qq:
+  app-id:
+  app-secret:
+  redirect-url: https://www.shiyit.com/mojian/api/auth/callback/qq
+weibo:
+  app-id:
+  app-secret:
+  redirect-url: https://www.shiyit.com/mojian/api/auth/weibo
+
+gitee:
+  app-id:
+  app-secret:
+  redirect-url: https://www.shiyit.com/mojian/api/auth/callback/gitee
+
+github:
+  app-id:
+  app-secret:
+  redirect-url: https://www.shiyit.com/shiyi/mojian/api/auth/callback/github
